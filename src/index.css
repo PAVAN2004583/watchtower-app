@@ -1,0 +1,805 @@
+@import 'tailwindcss';
+
+:root {
+  color-scheme: dark;
+  font-family: Inter, 'Segoe UI', sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  background: #0a0d0d;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #0a0d0d;
+  color: #e7e5e0;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.watchtower-shell {
+  --watch-bg: #0a0d0d;
+  --watch-panel: #111615;
+  --watch-panel-raised: #171d1a;
+  --watch-sidebar: #101513;
+  --watch-border: #2c332e;
+  --watch-border-bright: #41483d;
+  --watch-amber: #e6ae52;
+  --watch-amber-light: #f4cf83;
+  --watch-amber-muted: rgba(230, 174, 82, 0.12);
+  --watch-muted: #9b9e91;
+  --watch-text: #e7e5e0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 66% -15%, rgba(115, 94, 48, 0.12), transparent 40%),
+    var(--watch-bg) !important;
+  color: var(--watch-text);
+}
+
+.watchtower-shell aside {
+  background:
+    linear-gradient(180deg, rgba(230, 174, 82, 0.035), transparent 28%),
+    var(--watch-sidebar) !important;
+  border-color: var(--watch-border) !important;
+}
+
+.watchtower-brand {
+  border-color: var(--watch-border) !important;
+  background: rgba(7, 10, 9, 0.68) !important;
+}
+
+.watchtower-brand-mark,
+.watchtower-shell [class~="bg-[#1d4ed8]"],
+.watchtower-shell [class~="bg-blue-600"] {
+  background: #bb8735 !important;
+  color: #14120c !important;
+  box-shadow: 0 4px 18px rgba(187, 135, 53, 0.18);
+}
+
+.watchtower-brand-mark {
+  border: 1px solid rgba(244, 207, 131, 0.45);
+}
+
+.watchtower-shell aside nav a {
+  color: #a5a69d;
+  border: 1px solid transparent;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+.watchtower-shell aside nav a:hover {
+  color: #f0eadd;
+  background: #1a211d !important;
+}
+
+.watchtower-shell aside nav a[aria-current="page"] {
+  color: var(--watch-amber-light) !important;
+  background: linear-gradient(100deg, rgba(230, 174, 82, 0.15), rgba(230, 174, 82, 0.045)) !important;
+  border-color: rgba(230, 174, 82, 0.2) !important;
+  box-shadow: inset 2px 0 #d7a14b;
+}
+
+.watchtower-shell header {
+  background: rgba(10, 14, 12, 0.94) !important;
+  border-color: var(--watch-border) !important;
+}
+
+.watchtower-shell header h1 {
+  letter-spacing: -0.04em;
+  color: #f1eee6;
+}
+
+.watchtower-shell button {
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    box-shadow 150ms ease,
+    transform 150ms ease;
+}
+
+.watchtower-shell button:active {
+  transform: translateY(1px);
+}
+
+.watchtower-shell button[class~="bg-blue-600"]:hover {
+  background: #d5a04b !important;
+}
+
+.watchtower-shell [class~="border-slate-800"],
+.watchtower-shell [class~="border-slate-700"] {
+  border-color: var(--watch-border) !important;
+}
+
+.watchtower-shell [class~="bg-[#0f1a2a]"] {
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.018), transparent 55%),
+    var(--watch-panel) !important;
+}
+
+.watchtower-shell [class~="bg-[#0d1724]"],
+.watchtower-shell [class~="bg-[#0b1320]/80"] {
+  background-color: var(--watch-sidebar) !important;
+}
+
+.watchtower-shell [class~="bg-slate-950/70"],
+.watchtower-shell [class~="bg-slate-950/60"],
+.watchtower-shell [class~="bg-slate-950/50"],
+.watchtower-shell [class~="bg-slate-950/40"] {
+  background-color: rgba(6, 9, 8, 0.56) !important;
+}
+
+.watchtower-shell [class~="bg-slate-900"],
+.watchtower-shell [class~="bg-slate-900/80"],
+.watchtower-shell [class~="bg-slate-900/95"] {
+  background-color: #171d1a !important;
+}
+
+.watchtower-shell [class~="bg-slate-800"],
+.watchtower-shell [class~="hover:bg-slate-800"]:hover,
+.watchtower-shell [class~="hover:bg-slate-800/80"]:hover {
+  background-color: #242b25 !important;
+}
+
+.watchtower-shell [class~="text-slate-100"],
+.watchtower-shell [class~="text-slate-200"],
+.watchtower-shell [class~="text-white"] {
+  color: #eeeae1;
+}
+
+.watchtower-shell [class~="text-slate-300"] {
+  color: #c2c1b7;
+}
+
+.watchtower-shell [class~="text-slate-400"] {
+  color: #a0a397;
+}
+
+.watchtower-shell [class~="text-slate-500"] {
+  color: #777d72;
+}
+
+.watchtower-shell [class~="bg-blue-500/10"],
+.watchtower-shell [class~="bg-blue-500/15"] {
+  background-color: var(--watch-amber-muted) !important;
+}
+
+.watchtower-shell [class~="text-blue-200"],
+.watchtower-shell [class~="text-blue-300"] {
+  color: var(--watch-amber-light) !important;
+}
+
+.watchtower-shell [class~="border-blue-500/30"],
+.watchtower-shell [class~="border-blue-500/40"] {
+  border-color: rgba(230, 174, 82, 0.35) !important;
+}
+
+.watchtower-shell [class~="ring-blue-500/35"] {
+  --tw-ring-color: rgba(230, 174, 82, 0.3) !important;
+}
+
+.watchtower-shell [class~="shadow-blue-600/20"] {
+  --tw-shadow-color: rgba(187, 135, 53, 0.18) !important;
+}
+
+.watchtower-shell main {
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(200, 153, 73, 0.04), transparent 38%),
+    transparent !important;
+}
+
+.watchtower-shell main > div:first-child {
+  min-height: 54px;
+}
+
+.watchtower-page-kicker {
+  color: var(--watch-amber-light) !important;
+}
+
+.watchtower-statusbar {
+  background: #121815 !important;
+  border-color: var(--watch-border) !important;
+  box-shadow: inset 3px 0 0 rgba(230, 174, 82, 0.72);
+}
+
+.watchtower-live-dot {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 auto;
+  border-radius: 999px;
+  background: currentColor;
+  box-shadow: 0 0 12px currentColor;
+}
+
+.watchtower-shell main section,
+.watchtower-shell main [class~="rounded-2xl"][class~="border"] {
+  border-color: var(--watch-border) !important;
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.16),
+    inset 0 1px rgba(255, 255, 255, 0.018);
+}
+
+.watchtower-shell main section:hover {
+  border-color: #394239 !important;
+}
+
+.watchtower-shell main table thead {
+  color: #848a7b;
+}
+
+.watchtower-shell main tbody tr {
+  background: rgba(7, 10, 9, 0.43);
+  transition: background-color 140ms ease;
+}
+
+.watchtower-shell main tbody tr:hover {
+  background: rgba(230, 174, 82, 0.035);
+}
+
+.watchtower-shell input,
+.watchtower-shell select {
+  accent-color: #d5a04b;
+}
+
+.watchtower-shell input:focus,
+.watchtower-shell select:focus {
+  border-color: rgba(230, 174, 82, 0.58) !important;
+  box-shadow: 0 0 0 3px rgba(230, 174, 82, 0.09);
+}
+
+.watchtower-shell [class~="bg-emerald-500/15"] {
+  background-color: rgba(70, 129, 90, 0.16) !important;
+}
+
+.watchtower-shell [class~="text-emerald-300"] {
+  color: #9fc7a5 !important;
+}
+
+.watchtower-shell [class~="bg-amber-500/15"] {
+  background-color: rgba(230, 174, 82, 0.15) !important;
+}
+
+.watchtower-shell [class~="text-amber-200"],
+.watchtower-shell [class~="text-amber-300"] {
+  color: #f0c875 !important;
+}
+
+.watchtower-shell [class~="bg-red-500/15"] {
+  background-color: rgba(170, 64, 55, 0.16) !important;
+}
+
+.watchtower-shell [class~="text-red-200"],
+.watchtower-shell [class~="text-red-300"] {
+  color: #e6978b !important;
+}
+
+.watchtower-shell [class~="fixed"][class~="inset-0"][class~="z-40"] {
+  background-color: rgba(3, 5, 4, 0.82) !important;
+}
+
+.watchtower-shell [class~="fixed"][class~="right-4"][class~="top-4"] > div {
+  border-color: var(--watch-border-bright) !important;
+  background-color: #171d1a !important;
+}
+
+.watchtower-auth {
+  --watch-bg: #0a0d0d;
+  --watch-panel: #111615;
+  --watch-panel-raised: #171d1a;
+  --watch-border: #2c332e;
+  --watch-amber: #e6ae52;
+  --watch-amber-light: #f4cf83;
+  --watch-muted: #9b9e91;
+  position: relative;
+  display: grid;
+  min-height: 100vh;
+  overflow: hidden;
+  place-items: center;
+  padding: 2rem;
+  background:
+    radial-gradient(ellipse at 22% 18%, rgba(230, 174, 82, 0.09), transparent 36%),
+    radial-gradient(ellipse at 80% 90%, rgba(79, 105, 72, 0.1), transparent 38%),
+    var(--watch-bg);
+  color: #e7e5e0;
+}
+
+.watchtower-auth::before {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(230, 174, 82, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(230, 174, 82, 0.025) 1px, transparent 1px);
+  background-size: 48px 48px;
+  content: "";
+  mask-image: linear-gradient(90deg, #000, transparent 72%);
+  pointer-events: none;
+}
+
+.watchtower-auth-frame {
+  position: relative;
+  display: grid;
+  width: min(100%, 1060px);
+  min-height: 620px;
+  grid-template-columns: minmax(0, 1.05fr) minmax(360px, 0.95fr);
+  overflow: hidden;
+  border: 1px solid #343a32;
+  border-radius: 22px;
+  background: #101513;
+  box-shadow:
+    0 28px 90px rgba(0, 0, 0, 0.52),
+    0 0 70px rgba(230, 174, 82, 0.045),
+    inset 0 1px rgba(255, 255, 255, 0.035);
+}
+
+.watchtower-auth-story {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 2.5rem;
+  border-right: 1px solid var(--watch-border);
+  background:
+    linear-gradient(145deg, rgba(230, 174, 82, 0.07), transparent 42%),
+    linear-gradient(0deg, rgba(9, 13, 11, 0.48), rgba(9, 13, 11, 0.05)),
+    #111815;
+}
+
+.watchtower-auth-brand {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 0.75rem;
+  color: #eeeae1;
+  font-size: 0.78rem;
+  font-weight: 750;
+  letter-spacing: 0.13em;
+  text-decoration: none;
+}
+
+.watchtower-auth-mark {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid rgba(244, 207, 131, 0.48);
+  border-radius: 11px;
+  background: linear-gradient(145deg, #e6ae52, #a9752e);
+  color: #17130b;
+  box-shadow: 0 4px 20px rgba(187, 135, 53, 0.18);
+}
+
+.watchtower-auth-brand-caption {
+  color: #a4a495;
+  font-size: 0.65rem;
+  font-weight: 550;
+  letter-spacing: 0.12em;
+}
+
+.watchtower-auth-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 470px;
+  margin-top: auto;
+  padding-bottom: 2.75rem;
+}
+
+.watchtower-auth-eyebrow,
+.watchtower-auth-kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0;
+  color: var(--watch-amber-light);
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.watchtower-auth-eyebrow .watchtower-live-dot {
+  color: #9fc7a5;
+}
+
+.watchtower-auth-copy h1 {
+  margin: 1.4rem 0 1rem;
+  color: #f1eee6;
+  font-size: clamp(2.4rem, 5vw, 3.7rem);
+  font-weight: 640;
+  letter-spacing: -0.065em;
+  line-height: 1.04;
+}
+
+.watchtower-auth-description {
+  max-width: 390px;
+  margin: 0;
+  color: #a9aca0;
+  font-size: 0.96rem;
+  line-height: 1.75;
+}
+
+.watchtower-auth-radar {
+  position: absolute;
+  right: -42px;
+  bottom: 95px;
+  display: grid;
+  width: 310px;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid rgba(230, 174, 82, 0.11);
+  border-radius: 50%;
+  color: rgba(244, 207, 131, 0.76);
+  background: radial-gradient(circle, rgba(230, 174, 82, 0.07), transparent 62%);
+}
+
+.watchtower-auth-radar::before,
+.watchtower-auth-radar::after,
+.watchtower-auth-radar > span {
+  position: absolute;
+  border: 1px solid rgba(230, 174, 82, 0.14);
+  border-radius: 50%;
+  content: "";
+}
+
+.watchtower-auth-radar::before {
+  inset: 13%;
+}
+
+.watchtower-auth-radar::after {
+  inset: 27%;
+}
+
+.watchtower-auth-radar > span:nth-child(1) {
+  inset: 41%;
+  border-color: rgba(230, 174, 82, 0.24);
+}
+
+.watchtower-auth-radar > span:nth-child(2) {
+  top: 19%;
+  right: 26%;
+  width: 7px;
+  height: 7px;
+  border: 0;
+  background: #e6ae52;
+  box-shadow: 0 0 14px rgba(230, 174, 82, 0.8);
+}
+
+.watchtower-auth-radar > span:nth-child(3) {
+  bottom: 28%;
+  left: 21%;
+  width: 5px;
+  height: 5px;
+  border: 0;
+  background: #9fc7a5;
+  box-shadow: 0 0 12px rgba(159, 199, 165, 0.72);
+}
+
+.watchtower-auth-radar svg {
+  position: relative;
+  z-index: 1;
+}
+
+.watchtower-auth-footnote {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  color: #777d72;
+  font-size: 0.61rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.watchtower-auth-panel {
+  display: grid;
+  min-width: 0;
+  place-items: center;
+  padding: 3rem;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(230, 174, 82, 0.045), transparent 45%),
+    #101412;
+}
+
+.watchtower-auth-form-wrap {
+  width: min(100%, 370px);
+}
+
+.watchtower-auth-kicker {
+  color: #c49b55;
+  font-size: 0.63rem;
+}
+
+.watchtower-auth-form-wrap h2 {
+  margin: 0.9rem 0 0.45rem;
+  color: #f1eee6;
+  font-size: clamp(1.75rem, 3vw, 2.15rem);
+  font-weight: 620;
+  letter-spacing: -0.05em;
+}
+
+.watchtower-auth-subtitle {
+  margin: 0;
+  color: #999d91;
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+
+.watchtower-auth-form {
+  display: grid;
+  gap: 1.1rem;
+  margin-top: 2rem;
+}
+
+.watchtower-auth-form label {
+  display: grid;
+  gap: 0.5rem;
+  color: #c2c1b7;
+  font-size: 0.78rem;
+  font-weight: 560;
+}
+
+.watchtower-auth-form input {
+  width: 100%;
+  min-width: 0;
+  height: 46px;
+  border: 1px solid #343b34;
+  border-radius: 10px;
+  outline: none;
+  padding: 0 0.85rem;
+  background: rgba(6, 9, 8, 0.66);
+  color: #eeeae1;
+  font-size: 0.85rem;
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+.watchtower-auth-form input::placeholder {
+  color: #6f756a;
+}
+
+.watchtower-auth-form input:hover {
+  border-color: #4a5146;
+}
+
+.watchtower-auth-form input:focus {
+  border-color: rgba(230, 174, 82, 0.7);
+  background: #0b100d;
+  box-shadow: 0 0 0 3px rgba(230, 174, 82, 0.1);
+}
+
+.watchtower-auth-error {
+  margin: -0.25rem 0 0;
+  border: 1px solid rgba(190, 93, 79, 0.3);
+  border-radius: 9px;
+  padding: 0.7rem 0.8rem;
+  background: rgba(170, 64, 55, 0.12);
+  color: #e6978b;
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.watchtower-auth-submit {
+  display: flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 0.2rem;
+  border: 1px solid rgba(244, 207, 131, 0.4);
+  border-radius: 10px;
+  background: linear-gradient(135deg, #e6ae52, #c18c3e);
+  color: #19150d;
+  font-size: 0.84rem;
+  font-weight: 700;
+  box-shadow: 0 5px 18px rgba(187, 135, 53, 0.14);
+  transition: filter 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+
+.watchtower-auth-submit:hover:not(:disabled) {
+  filter: brightness(1.08);
+  box-shadow: 0 7px 24px rgba(187, 135, 53, 0.22);
+  transform: translateY(-1px);
+}
+
+.watchtower-auth-submit:focus-visible,
+.watchtower-auth-switch a:focus-visible,
+.watchtower-auth-brand:focus-visible {
+  outline: 2px solid var(--watch-amber-light);
+  outline-offset: 3px;
+}
+
+.watchtower-auth-submit:disabled {
+  cursor: wait;
+  opacity: 0.68;
+}
+
+.watchtower-auth-switch {
+  margin: 1.55rem 0 0;
+  color: #969a8e;
+  font-size: 0.79rem;
+  text-align: center;
+}
+
+.watchtower-auth-switch a {
+  color: var(--watch-amber-light);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.watchtower-auth-switch a:hover {
+  color: #ffe0a0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.watchtower-auth-security {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  margin: 1.55rem 0 0;
+  color: #777d72;
+  font-size: 0.7rem;
+}
+
+.watchtower-auth-security svg {
+  color: #a9a78f;
+}
+
+.watchtower-auth-loading {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--watch-amber-light);
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+}
+
+.watchtower-auth-loading svg {
+  animation: watchtower-auth-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes watchtower-auth-pulse {
+  50% {
+    opacity: 0.45;
+    filter: drop-shadow(0 0 8px rgba(230, 174, 82, 0.65));
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #41483d;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #5a604f;
+}
+
+@media (max-width: 640px) {
+  .watchtower-auth {
+    display: block;
+    padding: 0.85rem;
+  }
+
+  .watchtower-auth-frame {
+    min-height: calc(100vh - 1.7rem);
+    grid-template-columns: minmax(0, 1fr);
+    border-radius: 16px;
+  }
+
+  .watchtower-auth-story {
+    min-height: 235px;
+    padding: 1.35rem 1.25rem 1rem;
+    border-right: 0;
+    border-bottom: 1px solid var(--watch-border);
+  }
+
+  .watchtower-auth-brand {
+    font-size: 0.69rem;
+  }
+
+  .watchtower-auth-mark {
+    width: 33px;
+    height: 33px;
+  }
+
+  .watchtower-auth-copy {
+    margin-top: 2rem;
+    padding-bottom: 0.2rem;
+  }
+
+  .watchtower-auth-copy h1 {
+    margin: 0.8rem 0 0.5rem;
+    font-size: clamp(1.85rem, 8vw, 2.5rem);
+  }
+
+  .watchtower-auth-description {
+    max-width: 330px;
+    font-size: 0.82rem;
+    line-height: 1.55;
+  }
+
+  .watchtower-auth-radar {
+    right: -90px;
+    bottom: -110px;
+    width: 250px;
+    opacity: 0.55;
+  }
+
+  .watchtower-auth-footnote {
+    display: none;
+  }
+
+  .watchtower-auth-panel {
+    padding: 2rem 1.25rem;
+  }
+
+  .watchtower-auth-form-wrap h2 {
+    font-size: 1.85rem;
+  }
+
+  .watchtower-shell header button[class~="bg-blue-600"] {
+    padding-inline: 0.75rem;
+  }
+
+  .watchtower-shell header button[class~="bg-blue-600"] {
+    font-size: 0.75rem;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 800px) {
+  .watchtower-auth {
+    padding: 1.25rem;
+  }
+
+  .watchtower-auth-frame {
+    min-height: 580px;
+    grid-template-columns: minmax(0, 0.9fr) minmax(320px, 1.1fr);
+  }
+
+  .watchtower-auth-story {
+    padding: 1.75rem;
+  }
+
+  .watchtower-auth-panel {
+    padding: 2rem;
+  }
+
+  .watchtower-auth-copy h1 {
+    font-size: 2.65rem;
+  }
+}
