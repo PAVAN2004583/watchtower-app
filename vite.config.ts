@@ -6,7 +6,7 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   plugins: [react(), tailwindcss()],
 
-  base: '/Watchtower/',
+    base: '/watchtower-app/',
 
   server: {
     proxy: {
