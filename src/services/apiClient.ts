@@ -1,3 +1,4 @@
+
 export class ApiError extends Error {
   readonly status: number
 
@@ -8,10 +9,12 @@ export class ApiError extends Error {
   }
 }
 
+const API_BASE_URL = 'https://watchtower-api-z4oh.onrender.com'
+
 export async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(`/api${path}`, {
+  const response = await fetch(`${API_BASE_URL}/api${path}`, {
     ...init,
-    credentials: 'same-origin',
+    credentials: 'include',
     headers: {
       'Content-Type': 'application/json',
       'X-Watchtower-Request': '1',
@@ -21,6 +24,7 @@ export async function request<T>(path: string, init?: RequestInit): Promise<T> {
 
   const responseText = await response.text()
   let body: T | { error: string }
+
   if (!responseText.trim()) {
     throw new ApiError(
       response.ok
@@ -29,6 +33,7 @@ export async function request<T>(path: string, init?: RequestInit): Promise<T> {
       response.status,
     )
   }
+
   try {
     body = JSON.parse(responseText) as T | { error: string }
   } catch {
@@ -39,13 +44,17 @@ export async function request<T>(path: string, init?: RequestInit): Promise<T> {
       response.status,
     )
   }
+
   if (!response.ok) {
-    const message = typeof body === 'object' && body !== null && 'error' in body
-      ? body.error
-      : `Request failed (${response.status})`
+    const message =
+      typeof body === 'object' && body !== null && 'error' in body
+        ? body.error
+        : `Request failed (${response.status})`
+
     if (response.status === 401 && path !== '/auth/login') {
       window.dispatchEvent(new CustomEvent('watchtower:unauthorized'))
     }
+
     throw new ApiError(message, response.status)
   }
 
