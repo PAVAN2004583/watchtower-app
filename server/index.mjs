@@ -139,7 +139,7 @@ async function createSession(user, response) {
     || (process.env.WATCHTOWER_COOKIE_SECURE !== 'false' && process.env.NODE_ENV === 'production')
   response.setHeader(
     'Set-Cookie',
-    `watchtower_session=${encodeURIComponent(token)}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${Math.floor(sessionLifetimeMs / 1000)}${secure ? '; Secure' : ''}`,
+    `watchtower_session=${encodeURIComponent(token)}; HttpOnly; SameSite=None; Path=/; Max-Age=${Math.floor(sessionLifetimeMs / 1000)}${secure ? '; Secure' : ''}`,
   )
 }
 
@@ -148,7 +148,7 @@ function clearSessionCookie(response) {
     || (process.env.WATCHTOWER_COOKIE_SECURE !== 'false' && process.env.NODE_ENV === 'production')
   response.setHeader(
     'Set-Cookie',
-    `watchtower_session=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0${secure ? '; Secure' : ''}`,
+    `watchtower_session=; HttpOnly; SameSite=None; Path=/; Max-Age=0${secure ? '; Secure' : ''}`,
   )
 }
 
@@ -711,19 +711,56 @@ async function handleRequest(request, response) {
   sendJson(response, 405, { error: 'Method not allowed.' })
 }
 
+
+const allowedOrigin = process.env.FRONTEND_ORIGIN
+
 const server = createServer((request, response) => {
+  const origin = request.headers.origin
+
+  if (origin === allowedOrigin) {
+    response.setHeader('Access-Control-Allow-Origin', origin)
+    response.setHeader('Access-Control-Allow-Credentials', 'true')
+    response.setHeader('Vary', 'Origin')
+  }
+
+  if (request.method === 'OPTIONS') {
+    if (origin !== allowedOrigin) {
+      response.writeHead(403)
+      response.end()
+      return
+    }
+
+    response.writeHead(204, {
+      'Access-Control-Allow-Methods': 'GET, POST, PATCH, DELETE, OPTIONS',
+      'Access-Control-Allow-Headers': 'Content-Type, X-Watchtower-Request',
+      'Access-Control-Max-Age': '86400',
+    })
+    response.end()
+    return
+  }
+
   void handleRequest(request, response).catch((error) => {
     console.error('API request failed:', error)
+
     if (!response.headersSent) {
-      const status = error instanceof ClientError ? error.statusCode : error instanceof SyntaxError ? 400 : 500
-      sendJson(response, status, { error: error.message ?? 'Internal server error.' })
+      const status =
+        error instanceof ClientError
+          ? error.statusCode
+          : error instanceof SyntaxError
+            ? 400
+            : 500
+
+      sendJson(response, status, {
+        error: error.message ?? 'Internal server error.',
+      })
     } else {
       response.destroy(error)
     }
   })
 })
 
-const host = process.env.HOST ?? '127.0.0.1'
+
+const host = process.env.HOST ?? '0.0.0.0'
 server.listen(port, host, () => {
   console.log(`Watchtower monitor API listening on http://${host}:${port}`)
 })
